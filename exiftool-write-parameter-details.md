@@ -46,9 +46,11 @@ The actual F-number (F-stop) of lens when the image was taken.<br>
 (displayed as an F number, but stored as an APEX value)<br>
 The actual aperture value of lens when the image was taken. To convert this value to ordinary F-number(F-stop), calculate this value's power of root 2 (=1.4142). For example, if value is '5', F-number is 1.4142^5 = F5.6.
 
-### -AFAperture
-
 ### -DNGLensInfo
+`exiftool -overwrite_original -DNGLensInfo='Jupiter 11 135 mm f/4' 'filename.CR2'` (Canon RAW)
+| Group | Name | Value after | Value before |
+| :--- | :--- | :--- | :--- |
+| [IFD0] | DNGLensInfo | 135mm f/4 | not present |
 
 ### -EffectiveMaxAperture
 
@@ -56,12 +58,23 @@ The actual aperture value of lens when the image was taken. To convert this valu
 `exiftool -overwrite_original -Lens='Jupiter 11 135 mm f/4' 'filename.CR2'` (Canon RAW)
 | Group | Name | Value after | Value before |
 | :--- | :--- | :--- | :--- |
-| [XMP-x] | XMPToolkit | Image::ExifTool 12.30 not present |
+| [XMP-x] | XMPToolkit | Image::ExifTool 12.30 | not present |
 | [XMP-aux] | Lens | Jupiter 11 135 mm f/4 | not present |
 
 ### -LensInfo
+`exiftool -overwrite_original -LensInfo='Jupiter 11 135 mm f/4' 'filename.CR2'` (Canon RAW)
+| Group | Name | Value after | Value before | Comment |
+| :--- | :--- | :--- | :--- | :--- | 
+|[ExifIFD] | LensInfo | **135mm f/4** | 0mm f/0 | Interesting! exiftool strips the given string |
 
 ### -LensModel
+`exiftool -overwrite_original -LensModel='Jupiter 11 135 mm f/4' 'filename.CR2'` (Canon RAW)
+| Group | Name | Value after | Value before |
+| :--- | :--- | :--- | :--- |
+|[ExifIFD] | LensModel | Jupiter 11 135 mm f/4 | empty |
+|[Canon] | LensModel | Jupiter 11 135 mm f/4 | empty |
+|[Composite] | LensID | Jupiter 11 135 mm f/4 | Unknown (0) |
+
 
 ### -LensType
 [existing (Canon) LensType values](https://exiftool.org/TagNames/Canon.html#LensType)
@@ -77,15 +90,59 @@ exiftool -overwrite_original -LensType='None' 'filename.CR2'` (Canon RAW)
 | [Canon] | LensType | Unknown (0) | Unknown (0) |
 
 ### -LensID
-`exiftool -overwrite_original -LensID='0' 'filename.CR2'` (Canon RAW)
+The LensID tag is a Composite tag which is based on the values of other tags, and it not yet writable.  Normally, the XMP:Lens tag is used for user-writable Lens model information.  But if you really want to write the Nikon LensID, currently you must write all of the tags that this is derived from.
+These are listed in the Composite tag name documentation:
 
+* LensIDNumber
+* LensFStops
+* MinFocalLength
+* MaxFocalLength
+* MaxApertureAtMinFocal
+* MaxApertureAtMaxFocal
+* MCUVersion
+* LensType
+
+https://github.com/exiftool/exiftool/issues/18
+https://discuss.pixls.us/t/rt-and-lens-data-exif-in-info/12760/2
+https://exiftool.org/forum/index.php/topic,2271.0.html
+https://exiftool.org/forum/index.php?topic=4003.0<br>
+`exiftool -overwrite_original -LensID='0' 'filename.CR2'` (Canon RAW)
 | Group | Name | Value after | Value before |
 | :--- | :--- | :--- | :--- |
 | [XMP-x] | XMPToolkit | Image::ExifTool 12.30 | not present |
 | [XMP-aux] | LensID | 0 | not present |
 
 ### -MaxApertureAtMaxFocal
+Maximum aperture at maximum focal length of lens.<br>
+Nikon only?
+
+```
+exiftool -overwrite_original -MaxApertureAtMaxFocal='4.0' 'filename.CR2'` (Canon RAW)
+    0 image files updated
+    1 image files unchanged
+```
 
 ### -MaxApertureAtMinFocal
+Maximum aperture at minimum focal length of lens.<br>
+Nikon only?
+
+```
+exiftool -overwrite_original -MaxApertureAtMinFocal='4.0' 'filename.CR2'` (Canon RAW)
+    0 image files updated
+    1 image files unchanged
+```
+
+### -AFAperture
+Nikon only?
+```
+exiftool -overwrite_original -AFAperture='4.0' 'filename.CR2'` (Canon RAW)
+    0 image files updated
+    1 image files unchanged
+```
 
 ### -MaxApertureValue
+Maximum aperture of lens.<br>
+`exiftool -overwrite_original -MaxApertureValue='4.0' 'filename.CR2'` (Canon RAW)
+| Group | Name | Value after | Value before |
+| :--- | :--- | :--- | :--- |
+| [ExifIFD] | MaxApertureValue | 4.0 | not present |
