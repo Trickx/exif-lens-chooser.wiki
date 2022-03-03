@@ -1,0 +1,2 @@
+The following screenshots illustrate differences in EXIF datta between a pure manual lens and a moden prime lens both mounted on a Canon 6D body. Neither the manual lens nor the M42 to Canon EF adapter communicate to the body. The goal was to identify EXIF differences to be fixed via exiftool.
+The EXIF export was created via `exiftool -a -G1 -s`
