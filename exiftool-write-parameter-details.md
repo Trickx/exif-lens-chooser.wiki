@@ -82,6 +82,8 @@ The actual aperture value of lens when the image was taken. To convert this valu
 
 ### -LensType
 [existing (Canon) LensType values](https://exiftool.org/TagNames/Canon.html#LensType)
+https://exiftool.org/forum/index.php?topic=7423.0
+-> and lensmodel !
 
 ```
 exiftool -overwrite_original -LensType='None' 'filename.CR2'` (Canon RAW)
