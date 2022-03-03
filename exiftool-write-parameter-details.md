@@ -45,6 +45,13 @@ The actual F-number (F-stop) of lens when the image was taken.<br>
 ### -ApertureValue
 (displayed as an F number, but stored as an APEX value)<br>
 The actual aperture value of lens when the image was taken. To convert this value to ordinary F-number(F-stop), calculate this value's power of root 2 (=1.4142). For example, if value is '5', F-number is 1.4142^5 = F5.6.
+`exiftool -overwrite_original -FNumber=2.0 'filename.CR2'` (Canon RAW)
+| Group | Name | Value after | Value before |
+| :--- | :--- | :--- | :--- |
+| [ExifIFD] | ApertureValue | 8.0 | Inf |
+| [Composite] | Aperture | 8.0 | Inf |
+| [Composite] | HyperfocalDistance | 0.00 m | Inf m |
+| [Composite] | LightValue | 10.9 | not present |
 
 ### -DNGLensInfo
 `exiftool -overwrite_original -DNGLensInfo='Jupiter 11 135 mm f/4' 'filename.CR2'` (Canon RAW)
