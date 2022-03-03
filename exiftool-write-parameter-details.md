@@ -52,8 +52,6 @@ The actual aperture value of lens when the image was taken. To convert this valu
 | :--- | :--- | :--- | :--- |
 | [IFD0] | DNGLensInfo | 135mm f/4 | not present |
 
-### -EffectiveMaxAperture
-
 ### -Lens
 `exiftool -overwrite_original -Lens='Jupiter 11 135 mm f/4' 'filename.CR2'` (Canon RAW)
 | Group | Name | Value after | Value before |
@@ -74,7 +72,6 @@ The actual aperture value of lens when the image was taken. To convert this valu
 |[ExifIFD] | LensModel | Jupiter 11 135 mm f/4 | empty |
 |[Canon] | LensModel | Jupiter 11 135 mm f/4 | empty |
 |[Composite] | LensID | Jupiter 11 135 mm f/4 | Unknown (0) |
-
 
 ### -LensType
 [existing (Canon) LensType values](https://exiftool.org/TagNames/Canon.html#LensType)
@@ -128,6 +125,14 @@ Nikon only?
 
 ```
 exiftool -overwrite_original -MaxApertureAtMinFocal='4.0' 'filename.CR2'` (Canon RAW)
+    0 image files updated
+    1 image files unchanged
+```
+### -EffectiveMaxAperture
+Nikon only?
+
+```
+exiftool -overwrite_original -EffectiveMaxAperture='4.0' 'filename.CR2'` (Canon RAW)
     0 image files updated
     1 image files unchanged
 ```
