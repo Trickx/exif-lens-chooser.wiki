@@ -1,7 +1,6 @@
 exiftool was applied to an raw (CR2) image of an manual lens attached to a Canon 6D body.
 
 ### -FocalLength
-Focal length of lens. Unit is millimeter.<br>
 `exiftool -overwrite_original -FocalLength=135 'filename.CR2'` (Canon RAW)
 | Group | Name | Value after | Value before |
 | :--- | :--- | :--- | :--- |
@@ -12,7 +11,6 @@ Focal length of lens. Unit is millimeter.<br>
 | [Composite] | FocalLength35efl | 135.0 mm (35 mm equivalent: 133.3 mm) | 0.0 mm (35 mm equivalent: 0.0 mm) |
 
 ### -MaxFocalLength
-Maximum focal length of lens. Unit is millimeter.<br>
 `exiftool -overwrite_original -MaxFocalLength=135 'filename.CR2'` (Canon RAW)
 | Group | Name | Value after | Value before |
 | :--- | :--- | :--- | :--- |
@@ -22,7 +20,6 @@ Maximum focal length of lens. Unit is millimeter.<br>
 | [Composite] | Lens35efl | 0.0 - 135.0 mm (35 mm equivalent: 0.0 - 133.3 mm) | 0.0 mm (35 mm equivalent: 0.0 mm) |
 
 ### -MinFocalLength
-Minimum focal length of lens. Unit is millimeter.<br>
 `exiftool -overwrite_original -MinFocalLength=135 'filename.CR2'` (Canon RAW)
 | Group | Name | Value after | Value before |
 | :--- | :--- | :--- | :--- |
@@ -32,7 +29,6 @@ Minimum focal length of lens. Unit is millimeter.<br>
 | [Composite] | Lens35efl | 135.0 - 0.0 mm (35 mm equivalent: 133.3 - 0.0 mm) | 0.0 mm (35 mm equivalent: 0.0 mm) |
 
 ### -FNumber
-The actual F-number (F-stop) of lens when the image was taken.<br>
 `exiftool -overwrite_original -FNumber=2.0 'filename.CR2'` (Canon RAW)
 | Group | Name | Value after | Value before |
 | :--- | :--- | :--- | :--- |
@@ -43,8 +39,6 @@ The actual F-number (F-stop) of lens when the image was taken.<br>
 | [Composite] | HyperfocalDistance | 0.00 m | Inf m|
 
 ### -ApertureValue
-(displayed as an F number, but stored as an APEX value)<br>
-The actual aperture value of lens when the image was taken. To convert this value to ordinary F-number(F-stop), calculate this value's power of root 2 (=1.4142). For example, if value is '5', F-number is 1.4142^5 = F5.6.
 `exiftool -overwrite_original -FNumber=2.0 'filename.CR2'` (Canon RAW)
 | Group | Name | Value after | Value before |
 | :--- | :--- | :--- | :--- |
