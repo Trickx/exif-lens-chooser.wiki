@@ -154,9 +154,9 @@ exiftool -overwrite_original -AFAperture='4.0' 'filename.CR2'` (Canon RAW)
     1 image files unchanged
 ```
 
-### -MaxApertureValue
+### -MaxAperture
 Maximum aperture of lens.<br>
 `exiftool -overwrite_original -MaxApertureValue='4.0' 'filename.CR2'` (Canon RAW)
 | Group | Name | Value after | Value before |
 | :--- | :--- | :--- | :--- |
-| [ExifIFD] | MaxApertureValue | 4.0 | not present |
+| [ExifIFD] | MaxAperture | 4.0 | not present |
