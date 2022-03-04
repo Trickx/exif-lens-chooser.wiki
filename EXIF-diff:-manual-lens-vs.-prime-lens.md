@@ -1,5 +1,5 @@
 ### Intorduction
-In the following, differences in EXIF data between a pure manual lens (no communication) and a modern prime lens (enabled communication) are identified. Both lenses were mounted on a Canon 6D body. Neither the manual lens nor the M42 to Canon EF adapter communicate to the body. The exiftool by Phil Harvey is utilized to identify differences and to fix them.
+In the following, differences in EXIF data between a pure manual lens (no communication) and a modern prime lens (enabled communication) are identified. Both lenses were mounted on a Canon 6D body. Neither the manual lens nor the M42 to Canon EF adapter communicate to the body. The [exiftool by Phil Harvey](https://exiftool.org/) is utilized to identify differences and to fix them.
 
 ### Identified EXIF Tags
 | EXIF Group | exiftool Parameter | exiftool | static/dynamic Parameter | Comments |
